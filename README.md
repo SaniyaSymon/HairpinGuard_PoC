@@ -126,8 +126,8 @@ No claim is made that the system reduces crashes.
 
 ## 8\. Demo and pitch links
 
-* Demo video (max 2 min): \[add Google Drive link]
-* Pitch deck: \[add Google Drive link]
+* Demo video (max 2 min): https://drive.google.com/file/d/1hI1KTRjNFGjdCaLIi5LI-kH6V2OHkGPJ/view?usp=sharing
+* Pitch deck: https://drive.google.com/file/d/1VE5hFaJhtTk-iykQ8CDV8CrNZtZT59re/view?usp=sharing
 
 
 
