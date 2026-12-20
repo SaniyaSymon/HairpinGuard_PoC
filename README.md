@@ -1,8 +1,9 @@
-# &#x20;                              HAIRPIN GUARD
+                                      HAIRPIN GUARD
 
-&#x20;                                                                       **A Low-Cost Warning System for Blind Hairpin Bends**
+                     A Low-Cost Warning System for Blind Hairpin Bends
 
-&#x20;                                                         Team MERIDIAN LABS | PanIIT \& CoERS, IIT Madras Road Safety Hackathon 2027
+           Team MERIDIAN LABS | PanIIT & CoERS, IIT Madras Road Safety Hackathon 2027
+
 
 ## 1\. Theme and problem
 
@@ -29,6 +30,19 @@ Intended users: drivers on the approach to a bend, and road authorities who revi
 * The Pico W compares the speed with the overspeed threshold and drives the OLED, the LCD and the amber and red LEDs.
 * Events are saved to a CSV log. `summary.py` turns the log into `report.html` and `summary\_chart.png`.
 
+## Files
+- main.py – Pico W firmware (radar reading, OLED, LCD, LEDs)
+- ssd1306.py, lcd_api.py, machine_i2c_lcd.py – display drivers
+- laptop_new.py – laptop program (YOLOv8n camera detection, serial link, logs)
+- yolov8n.onnx – YOLOv8n model file
+- summary.py – builds the summary report and chart
+- report.html, summary_chart.png – sample summary report and chart
+- events_20261220_100840.csv – event log from the radar bench test
+- bench_test_notes.md – bench test notes
+- pin_diagram.png – wiring diagram
+- parts_list.docx – parts list
+- requirements.txt – Python packages
+
 
 
 ### Pin connections
@@ -41,34 +55,29 @@ Intended users: drivers on the approach to a bend, and road authorities who revi
 |Amber LED|GP10|
 |Red LED|GP11|
 
-The LEDs use 220 ohm resistors, and all modules share a common ground. See `docs/pin\_diagram.png`.
+The LEDs use 220 ohm resistors, and all modules share a common ground. See `pin_diagram.png`.
 
 
 
-## 4\. Setup and run
-
-* Connect the hardware as shown in the pin table and flash the firmware in `pico/` to the Pico W.
-* Install the laptop packages:
-   pip install -r laptop/requirements.txt
-   
-* Run the laptop script from the `laptop` folder. It needs `yolov8n.onnx` in the same folder.
 
 
-   python laptop\_new.py
-   
+## 4. Setup and run
 
-  Events are saved in a `logs` folder as `events\_<date>\_<time>.csv`.
+1. Connect the hardware as shown in the pin table. Copy `main.py`, `ssd1306.py`, `lcd_api.py` and `machine_i2c_lcd.py` to the Pico W.
+2. Install the Python packages the laptop script needs (OpenCV, ONNX Runtime, NumPy and PySerial):
+       pip install -r requirements.txt
 
-* Build the report from a log file:
-
-
-   python summary.py ..\\data\\events\_<date>\_<time>.csv
-   
-
-  This creates `report.html` and `summary\_chart.png`.
+3. Keep `laptop_new.py` and `yolov8n.onnx` in the same folder, then run:
 
 
+Events are saved in a `logs` folder, which the script creates, as `events_<date>_<time>.csv`.
 
+4. Build the report from a log file:
+
+python summary.py events_<date>_<time>.csv
+
+This creates `report.html` and `summary_chart.png`.
+  
 ## 5\. Components and cost
 
 |Component|Cost (Rs)|
