@@ -1,9 +1,8 @@
-   &#x20;                                  # HAIRPIN GUARD
+# HAIRPIN GUARD
 
-                     **A Low-Cost Warning System for Blind Hairpin Bends**
+**A Low-Cost Warning System for Blind Hairpin Bends**
 
-           Team MERIDIAN LABS | PanIIT & CoERS, IIT Madras Road Safety Hackathon 2027
-
+Team MERIDIAN LABS | PanIIT & CoERS, IIT Madras Road Safety Hackathon 2027
 
 ## 1\. Theme and problem
 
